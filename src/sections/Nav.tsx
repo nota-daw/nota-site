@@ -1,5 +1,6 @@
 import { LOGO } from "../lib/brand";
 import type { Theme } from "../lib/theme";
+import { Support } from "./Support";
 
 const ICON = {
   sun: "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8 M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4",
@@ -29,15 +30,17 @@ export function Nav({ theme, onTheme }: { theme: Theme; onTheme: (t: Theme) => v
           <a className="h4" href="https://github.com/nota-daw/nota" target="_blank" rel="noopener" style={{ fontSize: '13px', fontWeight: '500', color: 'var(--ink3)' }}>GitHub</a>
           <a className="h4" href="https://discord.gg/apf4Q2JKWk" target="_blank" rel="noopener" style={{ fontSize: '13px', fontWeight: '500', color: 'var(--ink3)' }}>Discord</a>
         </div>
-        <div style={{ flex: '1' }} />
-        <div style={{ display: 'flex', padding: '2px', background: 'var(--well)', borderRadius: '7px' }}>
+        <div style={{ marginInlineStart: 'auto', display: 'flex', padding: '2px', background: 'var(--well)', borderRadius: '7px' }}>
           {themes.map((t) => (
             <button key={t.key} className={'seg-cell' + (t.on ? ' on' : '')} onClick={t.onClick} aria-label={t.label} aria-pressed={t.on} title={t.label} style={{ width: '28px', height: '26px', padding: '0', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', borderRadius: '5px', background: t.on ? 'var(--accentSoft)' : 'transparent', color: t.on ? 'var(--accentInk)' : 'var(--ink3)', cursor: 'pointer' }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={t.icon} /></svg>
             </button>
           ))}
         </div>
-        <a className="h5" href="#download" style={{ height: '34px', padding: '0 16px', display: 'flex', alignItems: 'center', borderRadius: '6px', background: 'var(--accent)', color: 'var(--onAccent)', fontSize: '13px', fontWeight: '600' }}>Download</a>
+        <div className="nav-actions">
+          <a className="h5 nav-action nav-download" href="#download">Download</a>
+          <Support />
+        </div>
       </div>
     </nav>
   );

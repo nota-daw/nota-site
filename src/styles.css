@@ -35,10 +35,154 @@ section[id], header[id] { scroll-margin-top:60px; }
 .h13:hover{color:var(--ink) !important}
 .h14:hover{color:var(--ink) !important}
 
-/* Narrow screens: the section links collapse; logo, theme and Download stay. */
-@media (max-width: 760px) {
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-download {
+  background: var(--accent);
+  color: var(--onAccent);
+}
+
+.support-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--well);
+  color: var(--ink2);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.support-button:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.support-dialog {
+  box-sizing: border-box;
+  width: min(520px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 16px 48px var(--shadow);
+}
+
+.support-dialog::backdrop { background: var(--shadow); }
+
+.support-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.support-heading h2 {
+  margin: 0;
+  outline: none;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.support-dialog p {
+  margin: 14px 0;
+  color: var(--ink3);
+  font-size: 14px;
+}
+
+.support-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.support-wallets {
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.support-wallet {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.support-wallet img {
+  display: block;
+  border-radius: 3px;
+}
+
+.support-wallet-details label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.support-wallet input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--well);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.support-copy {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 6px;
+  color: var(--ink3);
+  font-size: 12px;
+}
+
+.support-button:focus-visible, .support-wallet input:focus-visible {
+  outline: 2px solid var(--accentInk);
+  outline-offset: 2px;
+}
+
+/* Narrow screens keep the primary actions in the header. */
+@media (max-width: 940px) {
   .nav-links { display: none !important; }
-  .nav-row { padding: 0 20px !important; gap: 14px !important; }
+  .nav-row { padding: 0 16px !important; gap: 12px !important; }
+}
+
+@media (max-width: 360px) {
+  .nav-row { padding: 0 12px !important; gap: 8px !important; }
+  .nav-action { padding: 0 8px; }
+  .support-dialog { padding: 14px; }
 }
 
 /* Device gallery */
