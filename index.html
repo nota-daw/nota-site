@@ -16,7 +16,7 @@
         try { t = localStorage.getItem("nota-site-theme"); } catch (e) {}
         if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", t);
-        document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "light" ? "#C9CBCF" : "#1E1F22");
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "light" ? "#D6D8DB" : "#1E1F22");
       })();
     </script>
   </head>
