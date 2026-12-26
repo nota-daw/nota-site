@@ -57,6 +57,7 @@ const WAYS = [
   { label: "Monthly", body: <Boosty price="$3.90" per="a month" text="Become a Nota Supporter. Steady support is what makes the next release easier to plan." action="Become a supporter" href={LINKS.donateMonthly} code={DONATE.monthly} /> },
   { label: "Bitcoin", body: <Coin key="btc" name="Bitcoin" code={DONATE.btc} /> },
   { label: "Monero", body: <Coin key="xmr" name="Monero" code={DONATE.xmr} /> },
+  { label: "Ethereum", body: <Coin key="eth" name="Ethereum" code={DONATE.eth} /> },
 ];
 
 export function Support() {
