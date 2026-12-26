@@ -21,7 +21,7 @@ export function useTheme() {
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     // Browser chrome follows the site theme, not just the system's.
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#C9CBCF" : "#1E1F22");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#D6D8DB" : "#1E1F22");
   }, [theme]);
   useEffect(() => {
     const mq = query();

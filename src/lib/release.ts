@@ -29,10 +29,10 @@ function pick(list: Asset[]) {
 }
 
 export const META: Record<BuildKey, { os: string; arch: string; label: string; short: string }> = {
-  macArm: { os: "macOS", arch: "Apple Silicon (M1 and newer)", label: "Download for macOS", short: "macOS" },
+  macArm: { os: "macOS", arch: "Apple Silicon", label: "Download for macOS", short: "macOS" },
   macIntel: { os: "macOS", arch: "Intel", label: "Download for macOS", short: "macOS Intel" },
-  win: { os: "Windows", arch: "Windows 10 and 11, 64-bit", label: "Download for Windows", short: "Windows" },
-  linux: { os: "Linux", arch: "x86_64 · AppImage", label: "Download for Linux", short: "Linux" },
+  win: { os: "Windows", arch: "64-bit", label: "Download for Windows", short: "Windows" },
+  linux: { os: "Linux", arch: "x86_64", label: "Download for Linux", short: "Linux" },
   winArm: { os: "Windows", arch: "ARM64", label: "Download for Windows", short: "Windows" },
   linuxArm: { os: "Linux", arch: "ARM64", label: "Download for Linux", short: "Linux" },
 };
@@ -90,7 +90,7 @@ export function useRelease() {
     return {
       href: a ? a.browser_download_url : RELEASES_URL,
       file: a ? a.name : fallback[key],
-      size: a ? "· " + Math.round(a.size / 1048576) + " MB" : "",
+      size: a ? Math.round(a.size / 1048576) + " MB" : "",
     };
   };
 
@@ -100,5 +100,8 @@ export function useRelease() {
     : os === "linux" ? (isArm && assets.linuxArm ? "linuxArm" : "linux")
     : arch === "x86" ? "macIntel" : "macArm";
 
-  return { version, date, osKey, dl };
+  /** True when the build is a direct download, not the releases page. */
+  const direct = (key: BuildKey) => !!assets[key];
+
+  return { version, date, osKey, dl, direct };
 }

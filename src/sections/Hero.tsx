@@ -1,66 +1,40 @@
-import { Fragment, useEffect, useRef, useState } from "react";
-import { META, type BuildKey, type Release } from "../lib/release";
-import { MainWindow } from "../MainWindow";
+import { useState } from "react";
+import { Seg } from "../components/Seg";
+import { Shot } from "../components/Shot";
 import { COUNTS } from "../lib/counts";
+import { EXT, LINKS } from "../lib/links";
+import { META, type BuildKey, type Release } from "../lib/release";
 
-export function Hero({ release }: { release: Release }) {
+const VIEWS = [
+  { label: "Arrangement", src: "hero", height: 1500, text: "The song on a timeline: sections, clips and groups, with the selected track’s devices open below." },
+  { label: "Session", src: "session", height: 1500, text: "Launch clips and scenes in time with each other, record new ones into empty slots, and copy the result to the Arrangement." },
+  { label: "Modular", src: "modular", height: 1500, text: "The track as a signal graph. Drag a cable from an LFO to any knob to make it move." },
+  { label: "Mixer", src: "mixer", height: 1059, text: "Sends, routing, devices and faders for every track. Dock it under any view or float it in its own window." },
+  { label: "Piano roll", src: "pianoroll", height: 1500, text: "Draw, quantize and transpose notes, with lanes for velocity, bend, pressure, slide and any CC." },
+  { label: "Automation", src: "automation", height: 1500, text: "Draw any parameter over the clips it plays with, tempo included." },
+];
+
+export function Hero({ release, onDownload }: { release: Release; onDownload: (key: BuildKey) => void }) {
   const { version, osKey, dl } = release;
-  const heroRef = useRef<HTMLDivElement>(null);
-  const winRef = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState({ scale: 0.5, winH: 1050 });
-
-  // The main window screenshot is laid out at its native 1680 px and scaled to fit.
-  useEffect(() => {
-    const hero = heroRef.current, win = winRef.current;
-    if (!hero || !win) return;
-    const measure = () => setSize({ scale: hero.clientWidth / 1680, winH: win.offsetHeight });
-    const ro = new ResizeObserver(measure);
-    ro.observe(hero);
-    ro.observe(win);
-    measure();
-    return () => ro.disconnect();
-  }, []);
-
-  const pd = dl(osKey);
-  const primary = {
-    label: META[osKey].label,
-    sub: (osKey === "macArm" ? "Apple Silicon · " : osKey === "macIntel" ? "Intel · " : "") + version,
-    href: pd.href,
-  };
-  const otherOs = (["macArm", "win", "linux"] as BuildKey[])
-    .filter((k) => META[k].os !== META[osKey].os)
-    .map((k) => ({ label: META[k].short, href: "#download" }));
-  const heroScale = size.scale.toFixed(4);
-  const heroH = Math.round(size.winH * size.scale) + "px";
+  const [view, setView] = useState(0);
+  const v = VIEWS[view], build = dl(osKey), { os, arch, label } = META[osKey];
+  // A Mac's chip and an ARM PC are guesses worth showing; 64-bit goes without saying.
+  const detail = [os === "macOS" || arch === "ARM64" ? arch : "", version, build.size].filter(Boolean).join(" · ");
+  const [a, b] = ["Windows", "macOS", "Linux"].filter((x) => x !== os);
   return (
-    <header id="top" style={{ maxWidth: '1200px', margin: '0 auto', padding: '88px 28px 0', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '56px' }}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '22px', maxWidth: '820px' }}>
-        <div style={{ fontSize: '12px', fontWeight: '500', color: 'var(--eyebrow)' }}>Nota {version} · Free and open source</div>
-        <h1 style={{ margin: '0', fontSize: 'clamp(40px,6.4vw,76px)', fontWeight: '600', letterSpacing: '-.035em', lineHeight: '1', color: 'var(--ink)', textWrap: 'balance' }}>The free DAW for macOS, Windows and Linux.</h1>
-        <p style={{ margin: '0', fontSize: '18px', lineHeight: '1.6', color: 'var(--ink3)', maxWidth: '680px', textWrap: 'pretty' }}>Arrange, record, mix and master with {COUNTS.instruments} instruments, {COUNTS.audioEffects} audio effects and {COUNTS.midiEffects} MIDI effects built in. Stem separation and audio-to-MIDI run on your own computer, and every save is kept as a version you can return to.</p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px', paddingTop: '6px' }}>
-          <a className="h6" href={primary.href} style={{ height: '48px', padding: '0 22px', display: 'flex', alignItems: 'center', gap: '14px', borderRadius: '6px', background: 'var(--accent)', color: 'var(--onAccent)' }}>
-            <span style={{ fontSize: '15px', fontWeight: '600' }}>{primary.label}</span>
-            <span style={{ fontSize: '11px', opacity: '.75' }}>{primary.sub}</span>
-          </a>
-          <a className="h7" href="https://github.com/nota-daw/nota" target="_blank" rel="noopener" style={{ height: '48px', padding: '0 20px', display: 'flex', alignItems: 'center', gap: '10px', borderRadius: '6px', background: 'var(--well)', color: 'var(--ink2)', boxSizing: 'border-box' }}>
-            <span style={{ fontSize: '15px', fontWeight: '500' }}>Source on GitHub</span>
-          </a>
-        </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', fontSize: '13px', color: 'var(--ink4)' }}>
-          <span>Also for</span>
-          {otherOs.map((o, oI) => (
-            <Fragment key={oI}>
-              <a className="h8" href={o.href} style={{ color: 'var(--ink3)', borderBottom: '1px solid var(--hair)' }}>{o.label}</a>
-            </Fragment>
-          ))}
-        </div>
+    <header id="top" className="wrap hero">
+      <h1>The free DAW for macOS, Windows and Linux.</h1>
+      <p className="lead">Record, arrange, play live and mix with <b>{COUNTS.instruments}</b> instruments and <b>{COUNTS.audioEffects}</b> audio effects built in. Open source, with no account, no paid tier and nothing to unlock.</p>
+      <div className="row">
+        <a className="btn main big" href={build.href} onClick={() => onDownload(osKey)}>{label} <small>{detail}</small></a>
+        <a className="btn quiet big" href={LINKS.demo} {...EXT}>
+          <svg viewBox="0 0 24 24" className="fill" aria-hidden="true"><path d="M8 5.5v13l11-6.500z" /></svg>Watch the demo <small>1:45</small>
+        </a>
       </div>
-      <div ref={heroRef} style={{ position: 'relative', width: '100%', height: heroH, borderRadius: '9px', overflow: 'hidden', border: '1px solid var(--line)', boxShadow: '0 40px 100px var(--shadow)', background: 'var(--line)' }}>
-        <div ref={winRef} style={{ position: 'absolute', left: '0', top: '0', width: '1680px', transformOrigin: '0 0', transform: `scale(${heroScale})` }}>
-          <MainWindow />
-        </div>
-      </div>
+      <p className="dim">Also for <a href="#download">{a}</a> and <a href="#download">{b}</a></p>
+      <Seg className="views" label="Nota's views" items={VIEWS.map((x) => x.label)} value={view} onPick={setView} />
+      <figure className="shot"><Shot src={`shots/${v.src}.avif`} width={2400} height={v.height} alt={`Nota, ${v.label}`} eager /></figure>
+      <p className="cap">{v.text}</p>
     </header>
   );
 }
