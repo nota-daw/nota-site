@@ -31,6 +31,8 @@ export function Download({ release, onDownload }: { release: Release; onDownload
             </article>
           ))}
         </div>
+        {/* The model's license asks for this link on the page Nota is downloaded from: keep it in view and no smaller (nota-daw/nota#1527). */}
+        <p className="credit">From version 0.65, Nota can make loops, melodies and vocals from a description, with an optional model by <a href={LINKS.aceMusic} {...EXT}>ACE Music</a>.</p>
       </div>
     </section>
   );

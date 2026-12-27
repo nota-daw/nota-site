@@ -96,7 +96,7 @@ td:nth-child(2),th:nth-child(2){background:var(--accentSoft);color:var(--accentI
 
 .os{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .os article{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:9px;background:var(--surface)}.os .mine{background:var(--accentSoft)}
-.os h3{font-size:24px}.os p{font-size:15px;margin-bottom:auto;padding-bottom:14px}.os .btn{justify-content:space-between}
+.os h3{font-size:24px}.os p{font-size:15px;margin-bottom:auto;padding-bottom:14px}.os .btn{justify-content:space-between}.credit{margin-top:20px;font-size:15px}
 .people{display:flex;flex-wrap:wrap;gap:12px 24px}.people a,.people span{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:15px}.people img{width:36px;height:36px;border-radius:50%;background:var(--raised)}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--ink4)}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}footer a{color:var(--ink3)}
 
