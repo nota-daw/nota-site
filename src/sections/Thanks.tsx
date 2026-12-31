@@ -5,6 +5,7 @@ import { META, type BuildKey } from "../lib/release";
 const STEPS: Record<string, string[]> = {
   Windows: ["Open the installer you just downloaded.", "If Windows warns about an unknown app, choose More info, then Run anyway.", "Start Nota and pick your audio device in Settings."],
   macOS: ["Open the .dmg and drag Nota to Applications.", "macOS blocks the first launch, because Nota has no paid Apple certificate yet. Allow it in System Settings, Privacy & Security.", "Start Nota and pick your audio device in Settings."],
+  RPM: ["Install it with your package manager, for example sudo dnf install ./Nota-*.rpm.", "Start Nota from the app menu, or run nota-daw.", "Pick your audio device in Settings. New versions come as a new RPM."],
   Linux: ["Make the AppImage executable.", "Run it. There is nothing to install.", "Pick your audio device in Settings."],
 };
 
@@ -13,12 +14,13 @@ export function Thanks({ build, onClose }: { build: BuildKey | null; onClose: ()
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => { if (build) ref.current?.showModal(); else ref.current?.close(); }, [build]);
   const os = build && META[build].os;
+  const steps = build && STEPS[build.startsWith("rpm") ? "RPM" : META[build].os];
   return (
     <dialog id="thanks" ref={ref} aria-labelledby="thanks-title" onClose={onClose} onClick={(e) => { if (e.target === ref.current) onClose(); }}>
-      {os && (
+      {steps && (
         <>
           <h2 id="thanks-title">Nota for {os} is downloading</h2>
-          <ol>{STEPS[os].map((s) => <li key={s}>{s}</li>)}</ol>
+          <ol>{steps.map((s) => <li key={s}>{s}</li>)}</ol>
           <div className="ask">
             <h3>Nota is free, and stays free</h3>
             <p>If you can, help pay for the next release.</p>

@@ -4,7 +4,7 @@ import { META, type BuildKey, type Release } from "../lib/release";
 const SYSTEMS: { os: string; needs: string; builds: BuildKey[] }[] = [
   { os: "Windows", needs: "Windows 10 and 11", builds: ["win", "winArm"] },
   { os: "macOS", needs: "macOS 12 or newer", builds: ["macArm", "macIntel"] },
-  { os: "Linux", needs: "AppImage, glibc 2.28 or newer", builds: ["linux", "linuxArm"] },
+  { os: "Linux", needs: "AppImage for any system with glibc 2.28 or newer. RPM for Fedora, RHEL and openSUSE, where you install each new version yourself", builds: ["linux", "linuxArm", "rpm", "rpmArm"] },
 ];
 
 export function Download({ release, onDownload }: { release: Release; onDownload: (key: BuildKey) => void }) {

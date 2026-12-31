@@ -1,38 +1,48 @@
 {
- "fetchedAt": "2026-12-26T15:56:15.760Z",
+ "fetchedAt": "2026-12-31T13:35:44.205Z",
  "release": {
-  "version": "0.64.1",
-  "date": "2026-12-24T09:57:06Z",
+  "version": "0.65.1",
+  "date": "2026-12-31T09:58:05Z",
   "assets": [
    {
-    "name": "Nota-0.64.1-aarch64.AppImage",
-    "size": 74467848,
-    "browser_download_url": "https://github.com/nota-daw/nota/releases/download/v0.64.1/Nota-0.64.1-aarch64.AppImage"
+    "name": "Nota-0.65.1-aarch64.AppImage",
+    "size": 75483656,
+    "browser_download_url": "https://github.com/nota-daw/nota/releases/download/v0.65.1/Nota-0.65.1-aarch64.AppImage"
    },
    {
-    "name": "Nota-0.64.1-arm64.dmg",
-    "size": 72938496,
-    "browser_download_url": "https://github.com/nota-daw/nota/releases/download/v0.64.1/Nota-0.64.1-arm64.dmg"
+    "name": "Nota-0.65.1-aarch64.rpm",
+    "size": 63319152,
+    "browser_download_url": "https://github.com/nota-daw/nota/releases/download/v0.65.1/Nota-0.65.1-aarch64.rpm"
    },
    {
-    "name": "Nota-0.64.1-x86_64.AppImage",
-    "size": 78129656,
-    "browser_download_url": "https://github.com/nota-daw/nota/releases/download/v0.64.1/Nota-0.64.1-x86_64.AppImage"
+    "name": "Nota-0.65.1-arm64.dmg",
+    "size": 73818624,
+    "browser_download_url": "https://github.com/nota-daw/nota/releases/download/v0.65.1/Nota-0.65.1-arm64.dmg"
    },
    {
-    "name": "Nota-0.64.1-x86_64.dmg",
-    "size": 76387840,
-    "browser_download_url": "https://github.com/nota-daw/nota/releases/download/v0.64.1/Nota-0.64.1-x86_64.dmg"
+    "name": "Nota-0.65.1-x86_64.AppImage",
+    "size": 79206904,
+    "browser_download_url": "https://github.com/nota-daw/nota/releases/download/v0.65.1/Nota-0.65.1-x86_64.AppImage"
    },
    {
-    "name": "Nota-Setup-0.64.1-arm64.exe",
-    "size": 51834337,
-    "browser_download_url": "https://github.com/nota-daw/nota/releases/download/v0.64.1/Nota-Setup-0.64.1-arm64.exe"
+    "name": "Nota-0.65.1-x86_64.dmg",
+    "size": 77297152,
+    "browser_download_url": "https://github.com/nota-daw/nota/releases/download/v0.65.1/Nota-0.65.1-x86_64.dmg"
    },
    {
-    "name": "Nota-Setup-0.64.1-x64.exe",
-    "size": 55498699,
-    "browser_download_url": "https://github.com/nota-daw/nota/releases/download/v0.64.1/Nota-Setup-0.64.1-x64.exe"
+    "name": "Nota-0.65.1-x86_64.rpm",
+    "size": 68726512,
+    "browser_download_url": "https://github.com/nota-daw/nota/releases/download/v0.65.1/Nota-0.65.1-x86_64.rpm"
+   },
+   {
+    "name": "Nota-Setup-0.65.1-arm64.exe",
+    "size": 52438668,
+    "browser_download_url": "https://github.com/nota-daw/nota/releases/download/v0.65.1/Nota-Setup-0.65.1-arm64.exe"
+   },
+   {
+    "name": "Nota-Setup-0.65.1-x64.exe",
+    "size": 56130122,
+    "browser_download_url": "https://github.com/nota-daw/nota/releases/download/v0.65.1/Nota-Setup-0.65.1-x64.exe"
    }
   ]
  },
@@ -42,7 +52,7 @@
    "login": "ambertape",
    "avatar": "https://avatars.githubusercontent.com/u/68152775?v=4",
    "url": "https://github.com/ambertape",
-   "contributions": 934
+   "contributions": 1003
   },
   {
    "name": "chrislaupama",
@@ -56,14 +66,14 @@
    "login": "rafi612",
    "avatar": "https://avatars.githubusercontent.com/u/72512678?v=4",
    "url": "https://github.com/rafi612",
-   "contributions": 38
+   "contributions": 39
   },
   {
    "name": "thoi1",
    "login": "thoi1",
    "avatar": "https://avatars.githubusercontent.com/u/22867402?v=4",
    "url": "https://github.com/thoi1",
-   "contributions": 27
+   "contributions": 28
   },
   {
    "name": "IllusionDX",
@@ -87,6 +97,13 @@
    "contributions": 11
   },
   {
+   "name": "diverdm",
+   "login": "diverdm",
+   "avatar": "https://avatars.githubusercontent.com/u/18134208?v=4",
+   "url": "https://github.com/diverdm",
+   "contributions": 3
+  },
+  {
    "name": "frozenkopf",
    "login": "frozenkopf",
    "avatar": "https://avatars.githubusercontent.com/u/363503720?v=4",
@@ -101,10 +118,10 @@
    "contributions": 3
   },
   {
-   "name": "diverdm",
-   "login": "diverdm",
-   "avatar": "https://avatars.githubusercontent.com/u/18134208?v=4",
-   "url": "https://github.com/diverdm",
+   "name": "jimafisk",
+   "login": "jimafisk",
+   "avatar": "https://avatars.githubusercontent.com/u/5913244?v=4",
+   "url": "https://github.com/jimafisk",
    "contributions": 2
   },
   {
@@ -122,7 +139,28 @@
    "contributions": 2
   },
   {
+   "name": "1RB",
+   "login": "1RB",
+   "avatar": "https://avatars.githubusercontent.com/u/86501179?v=4",
+   "url": "https://github.com/1RB",
+   "contributions": 1
+  },
+  {
+   "name": "asanielofficial",
+   "login": "asanielofficial",
+   "avatar": "https://avatars.githubusercontent.com/u/124286180?v=4",
+   "url": "https://github.com/asanielofficial",
+   "contributions": 1
+  },
+  {
    "name": "Egor Khindikaynen",
+   "contributions": 1
+  },
+  {
+   "name": "Hamelatoire",
+   "login": "Hamelatoire",
+   "avatar": "https://avatars.githubusercontent.com/u/9772365?v=4",
+   "url": "https://github.com/Hamelatoire",
    "contributions": 1
   },
   {
@@ -137,6 +175,13 @@
    "login": "Rudi-Regentonne",
    "avatar": "https://avatars.githubusercontent.com/u/116655346?v=4",
    "url": "https://github.com/Rudi-Regentonne",
+   "contributions": 1
+  },
+  {
+   "name": "solver-peterson",
+   "login": "solver-peterson",
+   "avatar": "https://avatars.githubusercontent.com/u/9218100?v=4",
+   "url": "https://github.com/solver-peterson",
    "contributions": 1
   }
  ]

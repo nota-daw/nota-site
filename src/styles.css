@@ -63,7 +63,8 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 
 .stack{display:grid;gap:clamp(72px,10vw,136px)}
 .feat{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px clamp(28px,4vw,56px);align-items:center}
-.feat .txt p{margin-top:14px}
+.feat .txt p{margin-top:14px}.feat .txt .seg{margin-top:20px}
+.two .card{display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:0}.two .card figure{align-self:end}
 .flip{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}.flip .txt{order:2}
 .wide{grid-template-columns:minmax(0,1fr)}.wide .txt{max-width:44em}.wide .seg{margin-bottom:14px}
 .small{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
