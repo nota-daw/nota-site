@@ -4,7 +4,7 @@ import { META, type BuildKey, type Release } from "../lib/release";
 const SYSTEMS: { os: string; needs: string; builds: BuildKey[] }[] = [
   { os: "Windows", needs: "Windows 10 and 11", builds: ["win", "winArm"] },
   { os: "macOS", needs: "macOS 12 or newer", builds: ["macArm", "macIntel"] },
-  { os: "Linux", needs: "AppImage, glibc 2.28 or newer", builds: ["linux", "linuxArm"] },
+  { os: "Linux", needs: "AppImage for any system with glibc 2.28 or newer. RPM for Fedora, RHEL and openSUSE, where you install each new version yourself", builds: ["linux", "linuxArm", "rpm", "rpmArm"] },
 ];
 
 export function Download({ release, onDownload }: { release: Release; onDownload: (key: BuildKey) => void }) {
@@ -31,6 +31,8 @@ export function Download({ release, onDownload }: { release: Release; onDownload
             </article>
           ))}
         </div>
+        {/* The model's license asks for this link on the page Nota is downloaded from: keep it in view and no smaller (nota-daw/nota#1527). */}
+        <p className="credit">From version 0.65, Nota can make loops, melodies and vocals from a description, with an optional model by <a href={LINKS.aceMusic} {...EXT}>ACE Music</a>.</p>
       </div>
     </section>
   );

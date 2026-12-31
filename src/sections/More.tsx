@@ -81,7 +81,7 @@ export function More() {
           <div className="txt">
             <h2>More sounds, one click away</h2>
             <p>Install open-source plug-ins, sample packs, AI models and colour themes from Settings. Every download is checked before it is unpacked.</p>
-            <p>Your own VST3 and VST2 plug-ins work too, and Audio Units on macOS.</p>
+            <p>Your own VST3, VST2, CLAP and LV2 plug-ins work too, and Audio Units on macOS.</p>
           </div>
           <figure className="shot"><Shot src="shots/downloads.avif" width={1760} height={1280} alt="Settings, Downloads: the plug-in registry with Install buttons" /></figure>
         </div>

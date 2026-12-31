@@ -31,7 +31,7 @@ renders) and come in Studio Dark (`<name>.avif`) and Studio Light (`<name>-light
 in `src/lib/theme.ts` picks the one matching the site theme, which follows the system until the
 visitor picks one with the moon button.
 
-- `public/shots/` — the app's views and windows, rendered headlessly at 2x (the nota-docs `shots/app` harness) with the "Night Drive" demo. `stems` and `midi` show what htdemucs and basic-pitch returned for it
+- `public/shots/` — the app's views and windows, rendered headlessly at 2x (the nota-docs `shots/app` harness) with the "Night Drive" demo. `stems` and `midi` show what htdemucs and basic-pitch returned for it; `generate-*` show the Generate audio panel as it is with a model installed, before anything is generated
 - `public/devices/` — one card per device, named after it in `devices.json`
 - `public/remote/` — Nota Remote's phone screens, connected to the app, on a 390 x 844 viewport at 2x
 

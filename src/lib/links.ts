@@ -8,6 +8,7 @@ export const LINKS = {
   discord: "https://discord.gg/apf4Q2JKWk",
   youtube: "https://www.youtube.com/@nota-daw",
   demo: "https://www.youtube.com/watch?v=zmvKOCIm4ig",
+  aceMusic: "https://acemusic.ai",
   donateOnce: "https://boosty.to/notadaw/donate",
   donateMonthly: "https://boosty.to/notadaw",
 };

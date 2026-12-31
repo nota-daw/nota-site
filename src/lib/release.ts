@@ -4,7 +4,7 @@ import { GITHUB, type Asset } from "./github";
 export const RELEASES_URL = "https://github.com/nota-daw/nota/releases/latest";
 const API = "https://api.github.com/repos/nota-daw/nota/releases/latest";
 
-export type BuildKey = "macArm" | "macIntel" | "win" | "winArm" | "linux" | "linuxArm";
+export type BuildKey = "macArm" | "macIntel" | "win" | "winArm" | "linux" | "linuxArm" | "rpm" | "rpmArm";
 type Os = "mac" | "win" | "linux";
 
 // Asset names produced by nota's .github/workflows/release.yml.
@@ -15,6 +15,8 @@ const PICK: Record<BuildKey, RegExp[]> = {
   winArm: [/arm64\.exe$/i],
   linux: [/x86_64\.AppImage$/i, /amd64.*\.(AppImage|deb)$/i, /^(?!.*aarch64).*\.AppImage$/i],
   linuxArm: [/(aarch64|arm64)\.AppImage$/i],
+  rpm: [/x86_64\.rpm$/i],
+  rpmArm: [/aarch64\.rpm$/i],
 };
 
 function pick(list: Asset[]) {
@@ -35,6 +37,8 @@ export const META: Record<BuildKey, { os: string; arch: string; label: string; s
   linux: { os: "Linux", arch: "x86_64", label: "Download for Linux", short: "Linux" },
   winArm: { os: "Windows", arch: "ARM64", label: "Download for Windows", short: "Windows" },
   linuxArm: { os: "Linux", arch: "ARM64", label: "Download for Linux", short: "Linux" },
+  rpm: { os: "Linux", arch: "x86_64 RPM", label: "Download for Linux", short: "Linux" },
+  rpmArm: { os: "Linux", arch: "ARM64 RPM", label: "Download for Linux", short: "Linux" },
 };
 
 type NavigatorUAData = {
@@ -86,6 +90,7 @@ export function useRelease() {
       macArm: `Nota-${version}-arm64.dmg`, macIntel: `Nota-${version}-x86_64.dmg`,
       win: `Nota-Setup-${version}-x64.exe`, winArm: `Nota-Setup-${version}-arm64.exe`,
       linux: `Nota-${version}-x86_64.AppImage`, linuxArm: `Nota-${version}-aarch64.AppImage`,
+      rpm: `Nota-${version}-x86_64.rpm`, rpmArm: `Nota-${version}-aarch64.rpm`,
     };
     return {
       href: a ? a.browser_download_url : RELEASES_URL,
